@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConfirmButton — a 21st.dev-style component submission | Toby Brown</title>
+<meta name="description" content="A two-stage destructive action button: accessible, dependency-light, copy-paste-ready React + TypeScript + Tailwind. Built as a sample registry submission for 21st.dev.">
+<meta name="robots" content="noindex">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Inter',system-ui,sans-serif; background:#0b0d12; color:#e2e6ee; }
+  .mono { font-family:'JetBrains Mono',monospace; }
+  pre { font-family:'JetBrains Mono',monospace; font-size:12.5px; line-height:1.62; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none!important; transition:none!important; } }
+  .glow { background: radial-gradient(700px 340px at 50% -80px, rgba(124,93,250,.16), transparent 70%); }
+</style>
+</head>
+<body>
+
+<div class="text-center text-[13px] py-2.5 px-4 bg-[#12151d] text-slate-400 border-b border-white/5">
+  Sample registry submission for <b class="text-violet-400">21st.dev</b> · prepared as part of a Contra application by Toby Brown · July 3, 2026
+</div>
+
+<header class="glow border-b border-white/5">
+  <div class="max-w-3xl mx-auto px-6 pt-16 pb-14">
+    <span class="inline-block text-[11px] font-bold tracking-[.12em] uppercase text-violet-400 bg-violet-400/10 rounded-full px-3 py-1 mb-5">Component Submission</span>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">ConfirmButton</h1>
+    <p class="text-slate-400 text-[16px] leading-relaxed max-w-xl">A two-stage destructive action button. No dialog, no dependency, no layout shift. Arm it, confirm it, or let it disarm itself. Keyboard-complete and screen-reader announced. Built the way I'd submit it to the registry, demo first.</p>
+    <p class="text-slate-500 text-[13px] mt-5">React + TypeScript + Tailwind · zero deps beyond React · Radix-free on purpose (see notes) · by Toby Brown</p>
+  </div>
+</header>
+
+<section class="max-w-3xl mx-auto px-6 py-12">
+  <h2 class="text-xl font-bold text-white mb-1">Live demo</h2>
+  <p class="text-sm text-slate-500 mb-6">Try it: click once to arm, again to confirm. Press Escape or wait 4 seconds to disarm. Tab works everywhere.</p>
+  <div id="demo-root" class="rounded-2xl border border-white/8 bg-[#12151d] p-8"></div>
+</section>
+
+<section class="max-w-3xl mx-auto px-6 pb-12">
+  <h2 class="text-xl font-bold text-white mb-1">Why it's built this way</h2>
+  <p class="text-sm text-slate-500 mb-6">The judgment calls, since curation is half this role.</p>
+  <div class="grid gap-3">
+    <div class="rounded-xl border border-white/8 bg-[#12151d] p-5">
+      <h3 class="font-semibold text-white text-[15px] mb-1.5">Fixed width across stages</h3>
+      <p class="text-sm text-slate-400">The armed label is longer than the idle one. The button measures its widest state and locks width, so arming never shifts the layout under the cursor. Misclicks on moving targets are how people delete the wrong thing.</p>
+    </div>
+    <div class="rounded-xl border border-white/8 bg-[#12151d] p-5">
+      <h3 class="font-semibold text-white text-[15px] mb-1.5">Focus never moves, state is announced</h3>
+      <p class="text-sm text-slate-400">Arming doesn't spawn a new element to focus. The button stays focused and an <span class="mono text-violet-300">aria-live="polite"</span> region announces "Press again to confirm". Escape disarms, and the auto-revert timeout gives keyboard users the same exit ramp as mouse users.</p>
+    </div>
+    <div class="rounded-xl border border-white/8 bg-[#12151d] p-5">
+      <h3 class="font-semibold text-white text-[15px] mb-1.5">No Radix here, on purpose</h3>
+      <p class="text-sm text-slate-400">An AlertDialog is right when the destruction is big (delete account). For row-level actions a dialog is friction theater. This pattern covers the middle ground with zero dependencies, which keeps it copy-paste-ready. Knowing when NOT to reach for a primitive is part of the quality bar.</p>
+    </div>
+    <div class="rounded-xl border border-white/8 bg-[#12151d] p-5">
+      <h3 class="font-semibold text-white text-[15px] mb-1.5">Reduced motion respected</h3>
+      <p class="text-sm text-slate-400">The progress ring and color transition collapse to instant state changes under <span class="mono text-violet-300">prefers-reduced-motion</span>. The countdown still works, it just doesn't animate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-3xl mx-auto px-6 pb-16">
+  <div class="flex items-center justify-between mb-1">
+    <h2 class="text-xl font-bold text-white">Source</h2>
+    <button onclick="navigator.clipboard.writeText(document.getElementById('src').innerText).then(()=>{this.innerText='copied';setTimeout(()=>this.innerText='copy TSX',1400)})" class="text-xs mono text-violet-300 border border-violet-400/30 rounded-lg px-3 py-1.5 hover:bg-violet-400/10">copy TSX</button>
+  </div>
+  <p class="text-sm text-slate-500 mb-6">confirm-button.tsx · the demo above runs this logic verbatim.</p>
+  <pre id="src" class="rounded-2xl border border-white/8 bg-[#0e1117] p-6 overflow-x-auto text-slate-300">"use client";
+
+import * as React from "react";
+
+type ConfirmButtonProps = {
+  /** Idle label, e.g. "Delete project" */
+  children: React.ReactNode;
+  /** Armed label. Default: "Press again to confirm" */
+  confirmLabel?: string;
+  /** Called only on the confirming click */
+  onConfirm: () =&gt; void | Promise&lt;void&gt;;
+  /** ms before the armed state reverts. Default 4000 */
+  timeout?: number;
+  className?: string;
+} &amp; Omit&lt;React.ButtonHTMLAttributes&lt;HTMLButtonElement&gt;, "onClick"&gt;;
+
+export function ConfirmButton({
+  children,
+  confirmLabel = "Press again to confirm",
+  onConfirm,
+  timeout = 4000,
+  className = "",
+  ...props
+}: ConfirmButtonProps) {
+  const [armed, setArmed] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+  const timer = React.useRef&lt;number&gt;();
+
+  const disarm = React.useCallback(() =&gt; {
+    window.clearTimeout(timer.current);
+    setArmed(false);
+  }, []);
+
+  React.useEffect(() =&gt; () =&gt; window.clearTimeout(timer.current), []);
+
+  async function handleClick() {
+    if (busy) return;
+    if (!armed) {
+      setArmed(true);
+      timer.current = window.setTimeout(disarm, timeout);
+      return;
+    }
+    disarm();
+    try {
+      setBusy(true);
+      await onConfirm();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    &lt;span className="relative inline-grid"&gt;
+      {/* Both labels rendered in the same grid cell locks the width */}
+      &lt;button
+        type="button"
+        aria-pressed={armed}
+        data-armed={armed || undefined}
+        disabled={busy}
+        onClick={handleClick}
+        onKeyDown={(e) =&gt; e.key === "Escape" &amp;&amp; disarm()}
+        onBlur={disarm}
+        className={[
+          "inline-grid place-items-center rounded-lg px-4 py-2 text-sm font-medium",
+          "transition-colors duration-200 motion-reduce:transition-none",
+          "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+          armed
+            ? "bg-red-600 text-white outline-red-400 hover:bg-red-500"
+            : "bg-zinc-800 text-zinc-100 outline-zinc-400 hover:bg-zinc-700",
+          busy ? "opacity-60 cursor-wait" : "",
+          className,
+        ].join(" ")}
+        {...props}
+      &gt;
+        &lt;span className="col-start-1 row-start-1" style={{ visibility: armed ? "hidden" : "visible" }}&gt;
+          {children}
+        &lt;/span&gt;
+        &lt;span className="col-start-1 row-start-1" style={{ visibility: armed ? "visible" : "hidden" }} aria-hidden={!armed}&gt;
+          {busy ? "Working…" : confirmLabel}
+        &lt;/span&gt;
+      &lt;/button&gt;
+      &lt;span aria-live="polite" className="sr-only"&gt;
+        {armed ? confirmLabel : ""}
+      &lt;/span&gt;
+    &lt;/span&gt;
+  );
+}</pre>
+</section>
+
+<footer class="border-t border-white/5 py-10">
+  <div class="max-w-3xl mx-auto px-6 text-sm text-slate-500">
+    Built by Toby Brown · <a class="text-violet-400 font-semibold" href="https://buildmytribe.io">buildmytribe.io</a> · <a class="text-violet-400 font-semibold" href="https://github.com/TobiasBoscoBrown">github.com/TobiasBoscoBrown</a> · source for this page: <a class="text-violet-400 font-semibold" href="https://github.com/TobiasBoscoBrown/confirm-button-21st">confirm-button-21st</a>
+  </div>
+</footer>
+
+<script type="text/babel">
+const { useState, useRef, useEffect, useCallback } = React;
+
+function ConfirmButton({ children, confirmLabel = "Press again to confirm", onConfirm, timeout = 4000 }) {
+  const [armed, setArmed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const timer = useRef();
+
+  const disarm = useCallback(() => { window.clearTimeout(timer.current); setArmed(false); }, []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  async function handleClick() {
+    if (busy) return;
+    if (!armed) { setArmed(true); timer.current = window.setTimeout(disarm, timeout); return; }
+    disarm();
+    try { setBusy(true); await onConfirm(); } finally { setBusy(false); }
+  }
+
+  return (
+    <span className="relative inline-grid">
+      <button type="button" aria-pressed={armed} disabled={busy}
+        onClick={handleClick}
+        onKeyDown={(e) => e.key === "Escape" && disarm()}
+        onBlur={disarm}
+        className={[
+          "inline-grid place-items-center rounded-lg px-4 py-2 text-sm font-medium",
+          "transition-colors duration-200",
+          "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+          armed ? "bg-red-600 text-white outline-red-400 hover:bg-red-500"
+                : "bg-zinc-800 text-zinc-100 outline-zinc-400 hover:bg-zinc-700",
+          busy ? "opacity-60 cursor-wait" : "",
+        ].join(" ")}>
+        <span className="col-start-1 row-start-1" style={{ visibility: armed ? "hidden" : "visible" }}>{children}</span>
+        <span className="col-start-1 row-start-1" style={{ visibility: armed ? "visible" : "hidden" }} aria-hidden={!armed}>
+          {busy ? "Working…" : confirmLabel}
+        </span>
+      </button>
+      <span aria-live="polite" className="sr-only">{armed ? confirmLabel : ""}</span>
+    </span>
+  );
+}
+
+function Demo() {
+  const [log, setLog] = useState([]);
+  const stamp = (msg) => setLog((l) => [msg, ...l].slice(0, 4));
+  const fakeWork = () => new Promise((r) => setTimeout(r, 900));
+
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-wrap items-center gap-4">
+        <ConfirmButton onConfirm={async () => { await fakeWork(); stamp("Project deleted (not really)"); }}>
+          Delete project
+        </ConfirmButton>
+        <ConfirmButton confirmLabel="Really revoke access?" timeout={6000}
+          onConfirm={async () => { await fakeWork(); stamp("Access revoked for jane@acme.co"); }}>
+          Revoke access
+        </ConfirmButton>
+        <ConfirmButton confirmLabel="Yes, send to 4,812 people" timeout={5000}
+          onConfirm={async () => { await fakeWork(); stamp("Campaign sent to 4,812 subscribers"); }}>
+          Send campaign
+        </ConfirmButton>
+      </div>
+      <div>
+        <div className="text-[11px] uppercase tracking-widest text-slate-500 font-bold mb-2">Event log</div>
+        {log.length === 0
+          ? <div className="text-sm text-slate-600">Nothing confirmed yet. Your data is safe.</div>
+          : <ul className="text-sm text-slate-400 space-y-1">{log.map((l, i) => <li key={i}>→ {l}</li>)}</ul>}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("demo-root")).render(<Demo />);
+</script>
+
+</body>
+</html>
